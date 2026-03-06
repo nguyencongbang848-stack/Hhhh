@@ -1,0 +1,265 @@
+-- DELTA MENU
+
+local player = game.Players.LocalPlayer
+
+local char = player.Character or player.CharacterAdded:Wait()
+
+-- LOADING
+
+local loadingGui = Instance.new("ScreenGui", game.CoreGui)
+
+local loadingText = Instance.new("TextLabel")
+
+loadingText.Parent = loadingGui
+
+loadingText.Size = UDim2.new(1,0,1,0)
+
+loadingText.BackgroundColor3 = Color3.fromRGB(0,0,0)
+
+loadingText.TextColor3 = Color3.fromRGB(255,255,255)
+
+loadingText.TextScaled = true
+
+loadingText.Text = "ĐỢI 2 GIÂY MENU SẼ HIỆN LÊN"
+
+task.wait(2)
+
+loadingGui:Destroy()
+
+-- GUI
+
+local gui = Instance.new("ScreenGui", game.CoreGui)
+
+-- MENU
+
+local frame = Instance.new("Frame", gui)
+
+frame.Size = UDim2.new(0,260,0,220)
+
+frame.Position = UDim2.new(0.5,-130,0.5,-110)
+
+frame.BackgroundColor3 = Color3.fromRGB(200,0,0)
+
+-- TITLE
+
+local title = Instance.new("TextLabel", frame)
+
+title.Size = UDim2.new(1,0,0,35)
+
+title.BackgroundTransparency = 1
+
+title.Text = "BẰNG MOD VIP"
+
+title.TextColor3 = Color3.fromRGB(255,255,0)
+
+title.TextScaled = true
+
+-- CLOSE BUTTON
+
+local closeBtn = Instance.new("TextButton", frame)
+
+closeBtn.Size = UDim2.new(0,30,0,30)
+
+closeBtn.Position = UDim2.new(1,-35,0,5)
+
+closeBtn.Text = "X"
+
+closeBtn.BackgroundColor3 = Color3.fromRGB(170,0,255)
+
+-- FLY BUTTON
+
+local flyBtn = Instance.new("TextButton", frame)
+
+flyBtn.Size = UDim2.new(1,-20,0,35)
+
+flyBtn.Position = UDim2.new(0,10,0,45)
+
+flyBtn.Text = "Bay OFF"
+
+flyBtn.BackgroundColor3 = Color3.fromRGB(170,0,255)
+
+-- RESET BUTTON
+
+local resetBtn = Instance.new("TextButton", frame)
+
+resetBtn.Size = UDim2.new(1,-20,0,35)
+
+resetBtn.Position = UDim2.new(0,10,0,85)
+
+resetBtn.Text = "Reset Player"
+
+resetBtn.BackgroundColor3 = Color3.fromRGB(170,0,255)
+
+-- ESP BUTTON
+
+local espBtn = Instance.new("TextButton", frame)
+
+espBtn.Size = UDim2.new(1,-20,0,35)
+
+espBtn.Position = UDim2.new(0,10,0,125)
+
+espBtn.Text = "ESP OFF"
+
+espBtn.BackgroundColor3 = Color3.fromRGB(170,0,255)
+
+-- WALL SHOOT BUTTON
+
+local wallBtn = Instance.new("TextButton", frame)
+
+wallBtn.Size = UDim2.new(1,-20,0,35)
+
+wallBtn.Position = UDim2.new(0,10,0,165)
+
+wallBtn.Text = "Wall Shoot"
+
+wallBtn.BackgroundColor3 = Color3.fromRGB(170,0,255)
+
+-- CREDIT
+
+local credit = Instance.new("TextLabel", frame)
+
+credit.Size = UDim2.new(1,0,0,20)
+
+credit.Position = UDim2.new(0,0,1,-20)
+
+credit.BackgroundTransparency = 1
+
+credit.Text = "Cre: BẰNG MOD VIP"
+
+credit.TextColor3 = Color3.fromRGB(255,255,255)
+
+-- OPEN MENU
+
+local openBtn = Instance.new("TextButton", gui)
+
+openBtn.Size = UDim2.new(0,120,0,40)
+
+openBtn.Position = UDim2.new(0,20,0,200)
+
+openBtn.Text = "MỞ HACK"
+
+openBtn.BackgroundColor3 = Color3.fromRGB(170,0,255)
+
+openBtn.Visible = false
+
+-- FLY SYSTEM
+
+local flying = false
+
+local speed = 70
+
+local bv
+
+flyBtn.MouseButton1Click:Connect(function()
+
+	flying = not flying	
+
+	if flying then
+
+		flyBtn.Text = "Bay ON"
+
+		bv = Instance.new("BodyVelocity")
+
+		bv.MaxForce = Vector3.new(9e9,9e9,9e9)
+
+		bv.Parent = char:WaitForChild("HumanoidRootPart")
+
+		
+
+		while flying do
+
+			task.wait()
+
+			bv.Velocity = char.Humanoid.MoveDirection * speed
+
+		end
+
+	else
+
+		flyBtn.Text = "Bay OFF"
+
+		if bv then bv:Destroy() end
+
+	end
+
+end)
+
+-- RESET
+
+resetBtn.MouseButton1Click:Connect(function()
+
+	char:BreakJoints()
+
+end)
+
+-- ESP
+
+local espOn = false
+
+espBtn.MouseButton1Click:Connect(function()
+
+	espOn = not espOn
+
+	
+
+	if espOn then
+
+		espBtn.Text = "ESP ON"
+
+		
+
+		for _,v in pairs(game.Players:GetPlayers()) do
+
+			if v ~= player and v.Character then
+
+				local hl = Instance.new("Highlight")
+
+				hl.Parent = v.Character
+
+				hl.FillColor = Color3.fromRGB(255,0,0)
+
+			end
+
+		end
+
+		
+
+	else
+
+		espBtn.Text = "ESP OFF"
+
+		
+
+		for _,v in pairs(game.Players:GetPlayers()) do
+
+			if v.Character and v.Character:FindFirstChild("Highlight") then
+
+				v.Character.Highlight:Destroy()
+
+			end
+
+		end
+
+	end
+
+end)
+
+-- CLOSE MENU
+
+closeBtn.MouseButton1Click:Connect(function()
+
+	frame.Visible = false
+
+	openBtn.Visible = true
+
+end)
+
+-- OPEN MENU
+
+openBtn.MouseButton1Click:Connect(function()
+
+	frame.Visible = true
+
+	openBtn.Visible = false
+
+end)
